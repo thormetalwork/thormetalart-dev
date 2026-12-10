@@ -13,7 +13,7 @@ Genera tests siguiendo la fase RED del ciclo TDD para Thor Metal Art.
 1. **Leer ticket** en BACKLOG.md — extraer criterios de aceptación
 2. **Determinar tipo** de tests:
    - PHP (WordPress) → PHPUnit
-   - JavaScript (Dashboard) → Vanilla JS tests
+   - JavaScript (tema) → Vanilla JS tests
    - Bash (Scripts) → Shell assert tests
 3. **Crear archivo de test** siguiendo convención:
    - PHP: `tests/test-{feature}.php`

@@ -16,7 +16,6 @@ Deploy the latest changes to the Thor Metal Art stack safely:
    - Run `make test` to verify all connections
    - Check `make logs` for any errors in the last 50 lines
    - Verify WordPress is accessible at dev.thormetalart.com
-   - Verify Dashboard is accessible at dashboard.thormetalart.server-dev
 
 4. **Report:**
    - Services status (up/down/healthy)

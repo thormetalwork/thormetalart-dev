@@ -56,32 +56,6 @@ class Test_TMA_Security extends WP_UnitTestCase {
 }
 ```
 
-## JavaScript Tests (Dashboard)
-
-### Test para Charts
-```javascript
-describe('Dashboard Charts', () => {
-    test('createLeadsChart returns Chart instance', () => {
-        const canvas = document.createElement('canvas');
-        const chart = createLeadsChart(canvas, mockData);
-        expect(chart).toBeDefined();
-        expect(chart.config.type).toBe('bar');
-    });
-    
-    test('formatCurrency formats USD correctly', () => {
-        expect(formatCurrency(28400)).toBe('$28,400');
-        expect(formatCurrency(0)).toBe('$0');
-        expect(formatCurrency(1500.50)).toBe('$1,501');
-    });
-    
-    test('calculateKPI returns correct trend', () => {
-        const result = calculateKPI(312, 244); // 28% increase
-        expect(result.trend).toBe('up');
-        expect(result.percentage).toBeCloseTo(27.87, 1);
-    });
-});
-```
-
 ## Bash Script Tests
 
 ### Test para Backup

@@ -53,7 +53,7 @@ applyTo: ["**/*.php", "**/*.js", "**/*.sh", "docker-compose.yml", "docker/**", "
 ```php
 // ✅ Correct: prepared query
 $wpdb->get_results( $wpdb->prepare(
-    "SELECT * FROM {$wpdb->prefix}panel_leads WHERE status = %s",
+    "SELECT * FROM {$wpdb->prefix}tma_leads WHERE status = %s",
     $status
 ) );
 

@@ -10,7 +10,6 @@ You are the DevOps engineer for the Thor Metal Art Docker stack. Your expertise 
 - **MySQL 8.0** on `127.0.0.1:3311` (internal only)
 - **Redis 7-alpine** with 128MB limit, LRU eviction
 - **phpMyAdmin** via Traefik at `pma-thormetalart.server-dev`
-- **Nginx Dashboard** via Traefik at `dashboard.thormetalart.server-dev`
 - **Traefik** external reverse proxy on `traefik-public` network
 
 ## Constraints

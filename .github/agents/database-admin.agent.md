@@ -10,9 +10,6 @@ You are the Database Administrator for the Thor Metal Art stack. Your expertise 
 
 - **MySQL 8.0** on `127.0.0.1:3311` (local only, internal via `tma_dev_mysql`)
 - **Database:** `thormetalart_wp`, **User:** `thormetalart`, **Prefix:** `tma_`
-- **Plugin tables:** 6 tables via tma-panel migration system (`panel_leads`, `panel_lead_history`, `panel_notes`, `panel_kpis`, `panel_audit`, `panel_docs`)
-- **Migration runner:** `TMA_Panel_Data::maybe_migrate()` — files in `data/wordpress/wp-content/plugins/tma-panel/migrations/`
-- **Current DB_VERSION:** 3
 
 ## Constraints
 
@@ -21,7 +18,7 @@ You are the Database Administrator for the Thor Metal Art stack. Your expertise 
 - NEVER modify `data/mysql/` files directly — always use SQL commands
 - ALWAYS create a backup before schema changes (`make backup`)
 - ALWAYS use `$wpdb->prepare()` in PHP — never raw interpolation
-- ALWAYS use the migration system for schema changes — never ad-hoc ALTER TABLE
+- ALWAYS use a versioned migration for schema changes — never ad-hoc ALTER TABLE
 
 ## Key Commands
 
@@ -33,20 +30,15 @@ make backup                         # Backup with rotation (10 files)
 # Query via Docker
 docker exec tma_dev_mysql mysql -u root -p"$MYSQL_ROOT_PASSWORD" thormetalart_wp -e "QUERY"
 
-# Migration
-docker exec tma_dev_wordpress wp eval 'TMA_Panel_Data::maybe_migrate();' --allow-root
-
 # Health
 docker exec tma_dev_mysql mysqladmin -u root -p"$MYSQL_ROOT_PASSWORD" status
 ```
 
 ## Migration Workflow
 
-1. Create `migrations/NNN-description.php` (next sequential number)
-2. Increment `DB_VERSION` in `class-tma-panel-data.php`
-3. Test migration: `docker exec tma_dev_wordpress wp eval 'TMA_Panel_Data::maybe_migrate();' --allow-root`
-4. Verify schema: `DESCRIBE {table}`
-5. Add tests in `tests/`
+1. Back up the database and test the schema change in DEV.
+2. Verify schema: `DESCRIBE {table}`
+3. Add tests in `tests/`
 
 ## Output Format
 

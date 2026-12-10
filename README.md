@@ -23,7 +23,6 @@ make test               # Test conexiones
 ## URLs (dev)
 
 - **WordPress:** https://dev.thormetalart.com
-- **Panel Cliente:** https://panel-dev.thormetalart.com
 - **phpMyAdmin:** https://pma-dev.thormetalart.com (protegido con BasicAuth)
 
 ## Comandos — Stack
@@ -43,10 +42,8 @@ make test        # Test conexiones
 ## Comandos — QA & Testing
 
 ```bash
-make test-all      # Ejecutar los 23 test suites
+make test-all      # Ejecutar las suites Bash del sitio
 make test-e2e      # Playwright: EN/ES en desktop y movil
-make test-panel    # Solo tests del panel plugin
-make test-dash     # Solo tests del dashboard
 make test-lead     # Solo tests de leads
 make lint          # PHP lint + ESLint + PHPCS
 make lint-phpstan  # PHPStan analisis estatico

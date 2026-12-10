@@ -24,8 +24,7 @@ applyTo: ["docs/**", "*.md"]
 - Methodology, audits, briefs, project plans, checklists
 - Monthly reports, communication scripts
 - Photography guide, website copy
-- Lead tracker, dashboard architecture
-- Client portal
+- Lead tracker
 
 ## Markdown Formatting
 - Use tables for structured data

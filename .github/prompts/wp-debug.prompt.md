@@ -31,7 +31,6 @@ Debug WordPress by managing WP_DEBUG and analyzing error logs:
 5. **Summarize findings:**
    - Group errors by type (Fatal, Warning, Notice, Deprecated)
    - Identify the source file and line for each unique error
-   - Highlight tma-panel plugin errors vs core/third-party
    - Suggest fixes for the most critical issues
 
 6. **Report:** Current WP_DEBUG state, error count by severity, and top issues with file locations
