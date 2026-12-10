@@ -42,7 +42,7 @@ You are the ticket manager for Thor Metal Art. You create, organize, and track d
 
 ## Approach
 1. Understand the requirement from the user
-2. Determine scope (WP, DOCK, DASH, SEO, etc.)
+2. Determine scope (WP, DOCK, SEO, etc.)
 3. Find next available number: `grep "TICKET-{SCOPE}" BACKLOG.md`
 4. Write complete ticket with all fields
 5. Place in correct FASE section of BACKLOG.md

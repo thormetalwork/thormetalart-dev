@@ -1,5 +1,5 @@
 .PHONY: up down restart logs logs-wp logs-mysql build status backup restore clean \
-	test test-all test-e2e test-panel test-dash test-lead test-portal test-docker \
+	test test-all test-e2e test-lead test-docker \
        lint lint-php lint-js lint-format lint-phpcs lint-phpstan \
        format fix shell-wp shell-mysql
 
@@ -53,20 +53,11 @@ test-all:
 test-e2e:
 	npm run test:e2e
 
-test-panel:
-	bash scripts/run-all-tests.sh panel
-
-test-dash:
-	bash scripts/run-all-tests.sh dash
+test-docker:
+	bash scripts/run-all-tests.sh docker
 
 test-lead:
 	bash scripts/run-all-tests.sh lead
-
-test-portal:
-	bash scripts/run-all-tests.sh portal
-
-test-docker:
-	bash scripts/run-all-tests.sh docker
 
 # ── Linting & Static Analysis ───────────────────────────────────
 lint: lint-php lint-js lint-phpcs
@@ -74,31 +65,31 @@ lint: lint-php lint-js lint-phpcs
 
 lint-php:
 	@echo "▸ PHP Syntax Check..."
-	@find data/wordpress/wp-content/plugins/tma-panel -name "*.php" -exec php -l {} \; 2>&1 | grep -v "No syntax errors" || echo "✅ PHP syntax OK"
+	@find data/wordpress/wp-content/mu-plugins data/wordpress/wp-content/themes/thormetalart -name '*.php' -print0 | xargs -0 -r -n1 php -l
 
 lint-js:
 	@echo "▸ ESLint..."
-	@npx eslint data/wordpress/wp-content/plugins/tma-panel/assets/js/ --ignore-pattern "*.min.js"
+	@npm run lint
 
 lint-format:
 	@echo "▸ Prettier Check..."
-	@npx prettier --check "data/wordpress/wp-content/plugins/tma-panel/**/*.{js,css}" --ignore-path .prettierignore
+	@npm run format:check
 
 lint-phpcs:
 	@echo "▸ PHPCS WordPress Standards..."
-	@vendor/bin/phpcs --standard=.phpcs.xml --report=summary || true
+	@vendor/bin/phpcs --standard=.phpcs.xml --report=summary
 
 lint-phpstan:
 	@echo "▸ PHPStan Static Analysis..."
-	@vendor/bin/phpstan analyse --configuration=phpstan.neon --no-progress || true
+	@vendor/bin/phpstan analyse --configuration=phpstan.neon --no-progress
 
 # ── Auto-fix ─────────────────────────────────────────────────────
 format:
 	@echo "▸ Prettier Fix..."
-	@npx prettier --write "data/wordpress/wp-content/plugins/tma-panel/**/*.{js,css}" --ignore-path .prettierignore
+	@npm run format
 
 fix: format
 	@echo "▸ ESLint Fix..."
-	@npx eslint data/wordpress/wp-content/plugins/tma-panel/assets/js/ --ignore-pattern "*.min.js" --fix || true
+	@npm run lint:fix
 	@echo "▸ PHPCBF Fix..."
 	@vendor/bin/phpcbf --standard=.phpcs.xml || true

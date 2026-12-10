@@ -1,5 +1,5 @@
 ---
-description: "Test all stack connections: MySQL, Redis, WordPress, phpMyAdmin, Dashboard"
+description: "Test all stack connections: MySQL, Redis, WordPress, phpMyAdmin"
 agent: "devops"
 ---
 Run a comprehensive health check of the entire Thor Metal Art stack:
@@ -10,7 +10,6 @@ Run a comprehensive health check of the entire Thor Metal Art stack:
    - Redis: ping + memory usage
    - WordPress: HTTP response on wp-login.php
    - phpMyAdmin: HTTP response
-   - Dashboard (Nginx): HTTP response
 3. Check `make status` for container states
 4. Report any services that are unhealthy or unreachable
 5. Suggest remediation for any failures found

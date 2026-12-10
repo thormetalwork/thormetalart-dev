@@ -25,16 +25,15 @@ For each modified file, copy from DEV to PROD:
 cp /srv/stacks/thormetalart-dev/data/wordpress/wp-content/themes/thormetalart/<file> \
    /srv/stacks/thormetalart-prod/data/wordpress/wp-content/themes/thormetalart/<file>
 
-# Plugin file
-cp /srv/stacks/thormetalart-dev/data/wordpress/wp-content/plugins/tma-panel/<file> \
-   /srv/stacks/thormetalart-prod/data/wordpress/wp-content/plugins/tma-panel/<file>
+# Must-use plugin file
+cp /srv/stacks/thormetalart-dev/data/wordpress/wp-content/mu-plugins/<file> \
+   /srv/stacks/thormetalart-prod/data/wordpress/wp-content/mu-plugins/<file>
 
 # Config/scripts
 cp /srv/stacks/thormetalart-dev/<file> /srv/stacks/thormetalart-prod/<file>
 ```
 
 ### 3. Database migrations (if any)
-If the change includes new migrations (`data/wordpress/wp-content/plugins/tma-panel/migrations/`):
 - Apply migration manually via phpMyAdmin at `pma.thormetalart.com`
 - Or run via WP CLI: `docker exec tma-prod-wordpress wp eval-file /path/to/migration.php`
 
@@ -48,7 +47,7 @@ Otherwise, WordPress file changes take effect immediately (no restart needed).
 ### 5. Smoke test PROD
 ```bash
 curl -sI https://thormetalart.com | head -5
-curl -sI https://panel.thormetalart.com | head -5
+curl -sI https://thormetalart.com/contact/ | head -5
 ```
 Verify:
 - HTTP 200 responses

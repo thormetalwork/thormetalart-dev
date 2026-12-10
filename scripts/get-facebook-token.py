@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-TMA Dashboard — Facebook OAuth2 Token Generator
+Thor Metal Art — Facebook OAuth2 Token Generator
 Generates a long-lived User Token + Page Token for Thor Metal Art.
 Saves tokens to .env automatically.
 

@@ -10,7 +10,7 @@ argument-hint: "Feature o ticket a implementar con TDD (ej: TICKET-WP-003 Portfo
 - Implementar cualquier feature nueva
 - Corregir bugs con test de regresión
 - Refactorizar código existente con red de seguridad
-- Validar cambios en WordPress (PHP), Dashboard (JS), o Scripts (bash)
+- Validar cambios en WordPress (PHP), el tema (JS), o Scripts (bash)
 
 ## Ciclo RED → GREEN → REFACTOR
 
@@ -41,7 +41,7 @@ class Test_TMA_{Feature} extends WP_UnitTestCase {
 }
 ```
 
-**Para JavaScript (Dashboard):**
+**Para JavaScript (tema):**
 ```javascript
 // tests/test-{feature}.js
 describe('{Feature}', () => {

@@ -20,7 +20,6 @@
 | Schema SEO (LocalBusiness + Service) | ✅ Activo      | JSON-LD en wp_head                             |
 | Meta tags + Open Graph               | ✅ Activo      | Dinámicos por página                           |
 | Security hardening                   | ✅ Activo      | 9 medidas, XML-RPC bloqueado, REST restringida |
-| TMA Panel (dashboard interno)        | ✅ v0.4.1      | Leads, docs, KPIs, audit — funcional           |
 
 ### Lo que FALTA para una web real
 

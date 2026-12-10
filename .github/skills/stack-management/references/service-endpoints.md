@@ -14,7 +14,6 @@
 |---------|-----|-------|
 | WordPress | `dev.thormetalart.com` | Main website |
 | phpMyAdmin | `pma-thormetalart.server-dev` | Database admin |
-| Dashboard | `dashboard.thormetalart.server-dev` | Client dashboard |
 
 ## Local Access
 
@@ -30,4 +29,3 @@
 | Redis | `redis-cli ping` | `PONG` |
 | WordPress | `curl http://localhost/wp-login.php` | HTTP 200 |
 | phpMyAdmin | `curl http://localhost/` | HTTP 200 |
-| Dashboard | `curl http://localhost/` | HTTP 200 |

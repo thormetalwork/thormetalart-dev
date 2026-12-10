@@ -1,7 +1,7 @@
 ---
 name: code-review
 description: "Revisión de código estructurada con checklist de calidad. Use when reviewing code changes, before merging, or auditing existing code quality."
-argument-hint: "Archivo o ticket a revisar (ej: TICKET-WP-001, dashboard/index.html)"
+argument-hint: "Archivo o ticket a revisar (ej: TICKET-WP-001, Makefile)"
 ---
 
 # Code Review — Thor Metal Art
@@ -31,7 +31,7 @@ argument-hint: "Archivo o ticket a revisar (ej: TICKET-WP-001, dashboard/index.h
 - [ ] No rompe funcionalidad existente
 
 ### 3. Código
-- [ ] Sigue convenciones del proyecto (WPCS para PHP, vanilla JS para dashboard)
+- [ ] Sigue convenciones del proyecto (WPCS para PHP, vanilla JS para el tema)
 - [ ] Funciones con prefijo `tma_` (WordPress)
 - [ ] Sin código muerto o comentado
 - [ ] Sin console.log() o var_dump() de debug

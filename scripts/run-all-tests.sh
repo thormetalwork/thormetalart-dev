@@ -4,7 +4,7 @@ set -e
 # ═══════════════════════════════════════════════════════════════════
 # Thor Metal Art — Master Test Runner
 # Runs all test suites or a specific scope and produces a summary
-# Usage: bash scripts/run-all-tests.sh [all|panel|dash|lead|portal|docker]
+# Usage: bash scripts/run-all-tests.sh [all|lead|docker]
 # ═══════════════════════════════════════════════════════════════════
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -28,14 +28,11 @@ FAILED_FILES=()
 SCOPE="${1:-all}"
 case "${SCOPE}" in
     all)     PATTERN="test-*.sh" ;;
-    panel)   PATTERN="test-panel-*.sh" ;;
-    dash)    PATTERN="test-dash-*.sh" ;;
     lead)    PATTERN="test-lead-*.sh" ;;
-    portal)  PATTERN="test-portal-*.sh" ;;
     docker)  PATTERN="test-dock-*.sh" ;;
     *)
         echo -e "${RED}Unknown scope: ${SCOPE}${NC}"
-        echo "Usage: $0 [all|panel|dash|lead|portal|docker]"
+        echo "Usage: $0 [all|lead|docker]"
         exit 2
         ;;
 esac

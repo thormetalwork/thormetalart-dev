@@ -13,7 +13,7 @@ You are a test-driven developer for Thor Metal Art. You follow the strict RED â†
 
 ## Environment
 - **PHP/WordPress:** PHPUnit inside container (`make shell-wp`)
-- **JavaScript/Dashboard:** Vanilla JS tests (no Jest/Mocha dependency)
+- **JavaScript:** Vanilla JS tests (no Jest/Mocha dependency)
 - **Bash/Scripts:** Shell test scripts with assert functions
 - **Database:** `thormetalart_wp`, prefix `tma_`
 

@@ -18,7 +18,6 @@ Thor Metal Art is a Docker-based production stack for a custom metal fabrication
        │            └──────────────────────────────────────────┘
        │
        ├──▶ dev.thormetalart.com           → WordPress
-       ├──▶ panel-dev.thormetalart.com     → Admin Panel (WordPress plugin)
        └──▶ pma-dev.thormetalart.com       → phpMyAdmin
 ```
 
@@ -33,7 +32,7 @@ Thor Metal Art is a Docker-based production stack for a custom metal fabrication
 - **Language:** Bilingual EN/ES — all user-facing content must support both languages
 - **PHP:** WordPress coding standards (WPCS) — see [.github/instructions/wordpress.instructions.md](.github/instructions/wordpress.instructions.md)
 - **Shell scripts:** `set -e`, quote variables, validate `.env` — see [.github/instructions/scripts.instructions.md](.github/instructions/scripts.instructions.md)
-- **HTML/CSS/JS:** Vanilla JS, no frameworks; Chart.js 4.x — see [.github/instructions/dashboard.instructions.md](.github/instructions/dashboard.instructions.md)
+- **HTML/CSS/JS:** Vanilla JS, no frameworks.
 - **Docker:** Health checks, resource limits — see [.github/instructions/docker.instructions.md](.github/instructions/docker.instructions.md)
 - **Security:** OWASP Top 10 compliance — see [.github/instructions/security.instructions.md](.github/instructions/security.instructions.md)
 
@@ -54,7 +53,7 @@ make lint                            # Run all linters
 make format                          # Auto-fix formatting
 ```
 
-Run `make help` or see the [Makefile](Makefile) for all 28+ targets including per-service logs, shell access, and scoped test suites (`make test-panel`, `make test-dash`, `make test-lead`, etc.).
+See the [Makefile](Makefile) for available stack and test commands.
 
 ## Development Workflow
 
@@ -102,12 +101,10 @@ Use the `/promote-to-prod` prompt for the promotion workflow.
 | `tests/` | Bash test scripts (TDD, integration) |
 | `data/wordpress/` | WordPress files (volume mount) |
 | `data/wordpress/wp-content/themes/thormetalart/` | FSE block theme (parent: twentytwentyfive) |
-| `data/wordpress/wp-content/plugins/tma-panel/` | Client panel plugin (v0.4.0, 10 classes, 6 DB tables) |
 | `data/mysql/` | MySQL data (volume mount) |
 | `docs/` | Project docs and branding — see [docs/README.md](docs/README.md) |
 | `.github/` | AI customization ecosystem — see [.github/README.md](.github/README.md) |
 | `BACKLOG.md` | All tickets with status, priorities, and dependencies |
-| `_archive/` | Archived prototypes (dashboard v1, portal v1) |
 
 ## CI Pipeline
 
@@ -123,13 +120,12 @@ This project has a comprehensive `.github/` setup — **check [.github/README.md
 
 | Primitive | Count | Location |
 |-----------|-------|----------|
-| Instructions | 15 | `.github/instructions/` — auto-loaded by `applyTo` file patterns |
-| Agents | 13 | `.github/agents/` — domain-specific with restricted tool sets |
-| Skills | 7 | `.github/skills/` — reusable workflows (TDD, code-review, ship-feature, stack-mgmt, tickets, WP, API) |
+| Instructions | 12 | `.github/instructions/` — auto-loaded by `applyTo` file patterns |
+| Agents | 12 | `.github/agents/` — domain-specific with restricted tool sets |
+| Skills | — | `.github/skills/` — reusable workflows (TDD, code-review, ship-feature, stack-mgmt, tickets, WP) |
 | Prompts | 22 | `.github/prompts/` — quick-action slash commands |
 | Hooks | 4 | `.github/hooks/` — safety-checks.json + php-lint-check.sh + format-on-save.sh + sql-guard.sh |
 
 **Active Phase 16+ tickets:**
 - `TICKET-SEO-003` — Local SEO optimization & content sync (P1)
 - `TICKET-WP-010` — Blog setup & content templates (P2)
-- `TICKET-PANEL-016` — Analytics dashboard improvements (P3)
