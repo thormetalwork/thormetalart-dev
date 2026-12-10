@@ -9,7 +9,6 @@ body:
       label: "Área afectada"
       options:
         - WordPress (sitio web)
-        - Dashboard (panel ejecutivo)
         - Docker (contenedores)
         - MySQL (base de datos)
         - Redis (cache)
@@ -23,7 +22,7 @@ body:
     attributes:
       label: "Descripción del bug"
       description: "¿Qué está pasando?"
-      placeholder: "El dashboard no carga los charts de Chart.js..."
+      placeholder: "La página de contacto no muestra el formulario."
     validations:
       required: true
 
@@ -33,9 +32,9 @@ body:
       label: "Pasos para reproducir"
       description: "Pasos exactos"
       placeholder: |
-        1. Ir a dashboard.thormetalart.server-dev
-        2. Click en pestaña "Google Business"
-        3. El chart de impresiones no se renderiza
+        1. Abrir la portada
+        2. Seleccionar Contacto
+        3. El formulario no se muestra
     validations:
       required: true
 
@@ -43,7 +42,7 @@ body:
     id: expected
     attributes:
       label: "Comportamiento esperado"
-      placeholder: "El chart debería mostrar datos de impresiones Search vs Maps"
+      placeholder: "Debería mostrarse el formulario de contacto."
     validations:
       required: true
 

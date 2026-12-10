@@ -39,7 +39,7 @@ jobs:
               php -l "$file"
               ERROR=1
             fi
-          done < <(find data/wordpress/wp-content/plugins/tma-panel -name "*.php" -print0)
+          done < <(find data/wordpress/wp-content/mu-plugins data/wordpress/wp-content/themes/thormetalart -name "*.php" -print0)
           [[ $ERROR -eq 0 ]] && echo "✅ All PHP files pass syntax check"
           exit $ERROR
 
@@ -52,21 +52,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
         with:
           node-version-file: ".nvmrc"
           cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: ESLint
-        run: npx eslint data/wordpress/wp-content/plugins/tma-panel/assets/js/
-
-      - name: Prettier Check
-        run: npx prettier --check "data/wordpress/wp-content/plugins/tma-panel/**/*.{js,css}" --ignore-path .prettierignore
+      - run: npm ci
+      - run: npm run lint
+      - name: Check formatting of changed theme assets
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="${BASE:-$BEFORE}"
+          if [[ "$base" =~ ^0+$ ]]; then base=$(git merge-base HEAD origin/dev); fi
+          git diff --name-only -z --diff-filter=ACMR "$base" HEAD -- \
+            ':(glob)data/wordpress/wp-content/themes/thormetalart/**/*.js' \
+            ':(glob)data/wordpress/wp-content/themes/thormetalart/**/*.css' |
+            xargs -0 -r npx --no-install prettier --check --
 
   php-static-analysis:
     name: PHPStan Static Analysis

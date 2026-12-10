@@ -4,7 +4,6 @@ applyTo:
   - data/wordpress/wp-content/mu-plugins/tma-schema.php
   - data/wordpress/wp-content/mu-plugins/tma-meta-tags.php
   - data/wordpress/wp-content/mu-plugins/tma-sitemap.php
-  - data/wordpress/wp-content/plugins/tma-panel/includes/class-tma-panel-cron.php
 ---
 # SEO Guidelines — Thor Metal Art
 
@@ -55,10 +54,8 @@ TICKET-SEO-003 — Local SEO optimization & content sync (P1). See [BACKLOG.md](
 - Submit to Google Search Console after any structural sitemap change
 
 ## Google Business Profile (GBP) Content Sync
-- API managed via `TMA_Panel_Cron` (cron hook: `tma_panel_sync_external_kpis`)
 - For GBP post creation/updates use the `/seo-audit` prompt or `SEO Specialist` agent
 - GBP posts must include: keyword-rich description + CTA + image + service category
-- See [google-apis.instructions.md](google-apis.instructions.md) for OAuth2 token details
 
 ## Local SEO Checklist
 - NAP (Name, Address, Phone) identical in: schema, footer, GBP, and all citations

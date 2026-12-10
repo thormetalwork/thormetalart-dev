@@ -86,7 +86,6 @@ make test
 
 # 3. Verificar en browser
 # - dev.thormetalart.com (WordPress)
-# - dashboard.thormetalart.server-dev (Dashboard)
 ```
 
 ### Fase 8: Cerrar Ticket

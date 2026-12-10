@@ -424,17 +424,6 @@ function tma_handle_lead_submission()
 
     $lead_id = (int) $wpdb->insert_id;
 
-    do_action(
-        'tma_panel_create_lead',
-        [
-            'name'    => $name,
-            'email'   => $email,
-            'phone'   => $phone,
-            'source'  => $utm_source ?: 'web',
-            'message' => $message,
-        ]
-    );
-
     // Set rate limit transients (IP + email, 3 minutes each).
     set_transient($rate_key, 1, 3 * MINUTE_IN_SECONDS);
     set_transient($email_rate_key, 1, 3 * MINUTE_IN_SECONDS);
@@ -798,44 +787,4 @@ function tma_enqueue_form_assets()
             true
         );
     }
-}
-
-/* ─── 8. REST Endpoint for Dashboard API ───────────────────────── */
-
-add_action('rest_api_init', function () {
-    register_rest_route('tma/v1', '/leads/stats', [
-        'methods'             => 'GET',
-        'callback'            => 'tma_leads_stats_endpoint',
-        'permission_callback' => function () {
-            return current_user_can('manage_options');
-        },
-    ]);
-});
-
-function tma_leads_stats_endpoint()
-{
-    global $wpdb;
-    $table = $wpdb->prefix . 'tma_leads';
-
-    $total     = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$table}");
-    $this_month = (int) $wpdb->get_var($wpdb->prepare(
-        "SELECT COUNT(*) FROM {$table} WHERE created_at >= %s",
-        gmdate('Y-m-01 00:00:00')
-    ));
-    $by_status = $wpdb->get_results(
-        "SELECT status, COUNT(*) AS cnt FROM {$table} GROUP BY status",
-        OBJECT_K
-    );
-    $by_source = $wpdb->get_results(
-        "SELECT COALESCE(NULLIF(utm_source,''),'directo') AS source, COUNT(*) AS cnt FROM {$table} GROUP BY source ORDER BY cnt DESC LIMIT 10"
-    );
-
-    return [
-        'total'      => $total,
-        'this_month' => $this_month,
-        'by_status'  => array_map(function ($r) {
-            return (int) $r->cnt;
-        }, (array) $by_status),
-        'by_source'  => $by_source,
-    ];
 }

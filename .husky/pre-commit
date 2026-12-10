@@ -2,8 +2,8 @@
 
 echo "🔍 Pre-commit: Running QA checks..."
 
-# 1. PHP Syntax Check — only staged PHP files in our plugin
-STAGED_PHP=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.php$' | grep 'tma-panel' || true)
+# 1. PHP Syntax Check — custom WordPress code
+STAGED_PHP=$(git diff --cached --name-only --diff-filter=ACM -- ':(glob)data/wordpress/wp-content/mu-plugins/**/*.php' ':(glob)data/wordpress/wp-content/themes/thormetalart/**/*.php')
 if [ -n "$STAGED_PHP" ]; then
     echo "▸ PHP Lint ($(echo "$STAGED_PHP" | wc -l | tr -d ' ') files)"
     LINT_ERROR=0
@@ -22,8 +22,8 @@ if [ -n "$STAGED_PHP" ]; then
     echo "  ✅ PHP syntax OK"
 fi
 
-# 2. ESLint — only staged JS files in our plugin (skip minified)
-STAGED_JS=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.js$' | grep 'tma-panel' | grep -v '\.min\.js' || true)
+# 2. ESLint — theme scripts (skip minified)
+STAGED_JS=$(git diff --cached --name-only --diff-filter=ACM -- ':(glob)data/wordpress/wp-content/themes/thormetalart/**/*.js' ':(exclude,glob)**/*.min.js')
 if [ -n "$STAGED_JS" ]; then
     echo "▸ ESLint ($(echo "$STAGED_JS" | wc -l | tr -d ' ') files)"
     if npx eslint $STAGED_JS 2>/dev/null; then

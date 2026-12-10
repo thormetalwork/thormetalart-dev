@@ -22,35 +22,31 @@ Central index for all AI agent customization primitives in this project.
 | Analyze performance        | `/performance-check` prompt or `Performance Analyst` agent  |
 | Fix lint issues            | `/lint-fix` prompt                                          |
 | Debug WordPress errors     | `/wp-debug` prompt                                          |
-| Manage database/migrations | `Database Admin` agent or `/db-migrate` prompt              |
-| Build REST API endpoints   | `api-development` skill                                     |
+| Manage database/migrations | `Database Admin` agent              |
 | Create WordPress page      | `/new-page` prompt or `WordPress Dev` agent                 |
 
 ## Primitives
 
-### Instructions (15) — `.github/instructions/`
+### Instructions — `.github/instructions/`
 
 Auto-loaded by file pattern matching (`applyTo`). No manual action needed.
 
 | File                             | Applies To                                                                                                     | Domain                                            |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| `dashboard.instructions.md`      | `docs/cliente/**/*.html`, `_archive/dashboard/**`                                                              | Chart.js, KPIs, vanilla JS                        |
 | `docker.instructions.md`         | `docker-compose.yml`, `docker/**`, `**/Dockerfile`                                                             | Health checks, networking, limits                 |
 | `documentation.instructions.md`  | `docs/**`, `*.md`                                                                                              | Bilingual docs, client tone                       |
 | `env-validation.instructions.md` | `**/.env*`, `**/docker-compose.yml`                                                                            | Required vars, secrets                            |
-| `google-apis.instructions.md`    | _(manual)_                                                                                                     | GA4, GBP, OAuth, schema markup                    |
-| `leads.instructions.md`          | `data/wordpress/wp-content/plugins/tma-panel/**`                                                               | Lead CRUD, audit history, alerts                  |
+| `google-apis.instructions.md`    | Public contact and service page plugins                                                                        | Maps, reCAPTCHA, analytics                        |
 | `redis.instructions.md`          | `docker-compose.yml`, `scripts/clear-cache.sh`                                                                 | 64MB LRU, password auth                           |
 | `scripts.instructions.md`        | `scripts/**`                                                                                                   | Bash best practices, `.env` validation            |
 | `security.instructions.md`       | `**/*.php`, `**/*.js`, `**/*.sh`, Docker                                                                       | OWASP Top 10, input validation                    |
 | `testing.instructions.md`        | `tests/**`, `**/test-*`                                                                                        | AAA pattern, TDD enforcement                      |
-| `tma-panel.instructions.md`      | `data/wordpress/wp-content/plugins/tma-panel/**`                                                               | Plugin architecture, REST API, migrations, roles  |
 | `wordpress.instructions.md`      | `data/wordpress/**/*.php`, `wp-content/**`                                                                     | WPCS, `tma_` prefix, nonces                       |
 | `blog.instructions.md`           | `data/wordpress/wp-content/themes/thormetalart/templates/single*.html`, `archive*.html`, `parts/sidebar*.html` | FSE blog templates, bilingual posts, sidebar      |
 | `seo.instructions.md`            | `data/wordpress/wp-content/mu-plugins/tma-schema.php`, `tma-meta-tags.php`, `tma-sitemap.php`                  | Schema markup, meta tags, sitemap, GBP, local SEO |
 | `workflows.instructions.md`      | `BACKLOG.md`, `.github/**`                                                                                     | Branching, PRs, quality gates                     |
 
-### Agents (13) — `.github/agents/`
+### Agents — `.github/agents/`
 
 Domain-specific agents with restricted tool access.
 
@@ -59,7 +55,6 @@ Domain-specific agents with restricted tool access.
 | `Blog Dev`             | read, edit, search, execute       | FSE blog templates, sidebar, bilingual posts (TICKET-WP-010) |
 | `Client Reporter`      | read, search, web                 | Monthly reports and KPI analysis for Karel (Spanish)         |
 | `Content Writer`       | read, search, web                 | Bilingual website copy, meta descriptions, CTAs              |
-| `Dashboard Dev`        | read, edit, search, execute       | Executive dashboard: Chart.js, APIs, responsive UI           |
 | `Database Admin`       | execute, read, search             | MySQL schema, migrations, query optimization, backup/restore |
 | `DevOps`               | execute, read, edit, search       | Docker stack, Traefik, MySQL, Redis operations               |
 | `Full Cycle Developer` | read, edit, search, execute, todo | Complete ticket lifecycle: branch → TDD → review → deploy    |
@@ -70,13 +65,12 @@ Domain-specific agents with restricted tool access.
 | `Ticket Manager`       | read, edit, search                | BACKLOG.md ticket lifecycle and prioritization               |
 | `WordPress Dev`        | read, edit, search, execute       | Themes, plugins, CPTs, WooCommerce, bilingual content        |
 
-### Skills (7) — `.github/skills/`
+### Skills — `.github/skills/`
 
 Reusable multi-step workflows loaded via `SKILL.md`.
 
 | Skill                | Key Files                                     | Purpose                                                |
 | -------------------- | --------------------------------------------- | ------------------------------------------------------ |
-| `api-development/`   | `SKILL.md`, `references/api-patterns.md`      | REST endpoint development with TDD for tma-panel       |
 | `code-review/`       | `SKILL.md`                                    | 7-category structured code review checklist            |
 | `ship-feature/`      | `SKILL.md`                                    | 9-phase feature delivery: prep → TDD → review → deploy |
 | `stack-management/`  | `SKILL.md`, `references/service-endpoints.md` | Docker lifecycle, backup/restore, troubleshooting      |
@@ -108,7 +102,6 @@ Slash-command quick actions.
 | `/client-report`     | Client Reporter      | Monthly report in Spanish for Karel          |
 | `/security-audit`    | Security Auditor     | Infrastructure + WordPress security audit    |
 | `/seo-audit`         | SEO Specialist       | On-page, technical, and local SEO analysis   |
-| `/db-migrate`        | _(default)_          | Run pending tma-panel database migrations    |
 | `/migrate-database`  | DevOps               | Migrate DB between environments              |
 | `/wp-debug`          | DevOps               | Toggle WP_DEBUG and analyze error log        |
 | `/promote-to-prod`   | DevOps               | Promote verified DEV changes to PROD         |

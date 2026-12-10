@@ -26,7 +26,6 @@ grep -E "^\- \[.\] \*\*TICKET-" BACKLOG.md | tail -5
 |-------|------|
 | `WP` | WordPress — temas, plugins, páginas |
 | `DOCK` | Docker — compose, containers |
-| `DASH` | Dashboard — KPIs, charts, API |
 | `SEO` | SEO — meta tags, schema, GBP |
 | `INF` | Infraestructura — Traefik, SSL |
 | `DB` | Base de datos — MySQL |

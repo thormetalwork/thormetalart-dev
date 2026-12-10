@@ -64,24 +64,6 @@
   - **Status:** ⏸️ PENDIENTE
 ```
 
-## Dashboard Feature
-```markdown
-- [ ] **TICKET-DASH-XXX: {Título}**
-  - **Fuente:** [Cliente / Métricas]
-  - **Historia de Usuario:** Como Karel (cliente), quiero ver {dato/chart} para {decisión de negocio}.
-  - **Criterios de Aceptación:**
-    ```gherkin
-    Scenario: {Escenario}
-      Given dashboard abierto en browser
-      When navego a la sección {X}
-      Then veo {chart/dato} con datos actualizados
-      And es responsive en mobile
-    ```
-  - **Archivos:** `dashboard/index.html` (MODIFIED), `dashboard/js/app.js` (MODIFIED)
-  - **Prioridad:** P2
-  - **Status:** ⏸️ PENDIENTE
-```
-
 ## SEO Task
 ```markdown
 - [ ] **TICKET-SEO-XXX: {Título}**
