@@ -4,9 +4,8 @@ includes:
 parameters:
     level: 5
     paths:
-        - data/wordpress/wp-content/plugins/tma-panel
-    excludePaths:
-        - data/wordpress/wp-content/plugins/tma-panel/assets
+        - data/wordpress/wp-content/mu-plugins
+        - data/wordpress/wp-content/themes/thormetalart
     ignoreErrors:
         # WordPress global functions not recognized without stubs
         - '#Function [a-z_]+ not found#'

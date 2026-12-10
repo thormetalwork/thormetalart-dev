@@ -1,7 +1,7 @@
 ---
 description: "Ejecutar code review estructurado con checklist de seguridad, funcionalidad, calidad, performance y SEO"
 agent: "full-cycle-developer"
-argument-hint: "Ticket o archivos a revisar (ej: TICKET-WP-001, dashboard/js/app.js)"
+argument-hint: "Ticket o archivos a revisar (ej: TICKET-WP-001, scripts/run-all-tests.sh)"
 ---
 
 # Code Review Estructurado

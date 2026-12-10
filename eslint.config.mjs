@@ -7,13 +7,12 @@ export default [
   },
   js.configs.recommended,
   {
-    files: ["data/wordpress/wp-content/plugins/tma-panel/assets/js/**/*.js"],
+    files: ["data/wordpress/wp-content/themes/thormetalart/**/*.js"],
     languageOptions: {
       ecmaVersion: 2021,
       sourceType: "script",
       globals: {
         ...globals.browser,
-        Chart: "readonly",
         wp: "readonly",
       },
     },

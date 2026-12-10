@@ -11,7 +11,7 @@ Crea un ticket completo en BACKLOG.md para Thor Metal Art.
 ## Proceso
 
 1. **Analizar** el requerimiento del usuario
-2. **Determinar scope** (WP, DOCK, DASH, SEO, INF, DB, CACHE, SEC, DOC, FIX, LEAD, BRAND)
+2. **Determinar scope** (WP, DOCK, SEO, INF, DB, CACHE, SEC, DOC, FIX, LEAD, BRAND)
 3. **Encontrar** siguiente número disponible: `grep "TICKET-{SCOPE}" BACKLOG.md | tail -3`
 4. **Escribir ticket** con TODOS los campos obligatorios:
    - Título descriptivo

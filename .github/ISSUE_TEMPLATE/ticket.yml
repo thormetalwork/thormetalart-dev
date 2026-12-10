@@ -20,7 +20,6 @@ body:
       options:
         - WP - WordPress (temas, plugins, páginas)
         - DOCK - Docker (compose, containers)
-        - DASH - Dashboard (KPIs, charts, API)
         - SEO - SEO (meta tags, schema, GBP)
         - INF - Infraestructura (Traefik, SSL, servidor)
         - DB - Base de datos (MySQL, migraciones)
@@ -103,7 +102,6 @@ body:
       description: "¿En qué fase va este ticket?"
       options:
         - "Fase 1 - Infraestructura Base"
-        - "Fase 2 - Dashboard Ejecutivo"
         - "Fase 3 - WordPress Sitio Web"
         - "Fase 4 - SEO y Presencia Digital"
         - "Fase 5 - Seguridad y Hardening"

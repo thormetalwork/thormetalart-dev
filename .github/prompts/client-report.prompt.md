@@ -42,4 +42,4 @@ Generate a comprehensive monthly report for client Karel Frometa. The report mus
 - Plan de acción para el siguiente mes
 - Prioridades recomendadas
 
-Use the dashboard data at `dashboard/index.html` as reference for current metrics structure.
+Report only metrics verified from the authorized sources.
